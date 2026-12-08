@@ -7,6 +7,6 @@
   const destination = spanishPaths[location.pathname];
 
   if (isSpanish && destination) {
-    location.replace(destination);
+    location.replace(destination + location.search + location.hash);
   }
 })();
