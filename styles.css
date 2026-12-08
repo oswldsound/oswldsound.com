@@ -38,7 +38,7 @@ h2,p{margin:0}
 .answer{padding:0 24px 16px 0;font-size:15px;line-height:1.75;color:var(--text);font-weight:400}
 .answer p{margin:0 0 8px}
 .answer p:last-child{margin-bottom:0}
-.answer strong{font-weight:600}
+.answer strong{font-weight:inherit}
 .answer a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
 .answer a:hover{color:var(--text);text-decoration:underline}
 @media(max-width:600px){
