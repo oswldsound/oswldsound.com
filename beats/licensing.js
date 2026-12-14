@@ -6,37 +6,28 @@
       if (item.open) for (const other of items) if (other !== item) other.open = false;
     });
   }
-  const page = document.documentElement;
   const strip = document.querySelector('.offers');
   const choices = [...strip.children];
-  const navigation = [...document.querySelectorAll('[data-slide]')];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  page.classList.add('js');
 
-  function updateNavigation() {
-    const end = strip.scrollWidth - strip.clientWidth;
-    const pos = Math.max(0, Math.min(end, strip.scrollLeft));
-    strip.tabIndex = end > 1 ? 0 : -1;
-    const index = end > 0 ? Math.round((pos / end) * (choices.length - 1)) : 0;
-    navigation.forEach((button, i) => button.setAttribute('aria-pressed',String(i===index)));
+  function updateTabIndex() {
+    strip.tabIndex = strip.scrollWidth > strip.clientWidth + 1 ? 0 : -1;
   }
-  function select(index) {
-    const col = choices[index];
-    const left = col.offsetLeft + col.offsetWidth/2 - (strip.clientWidth - parseFloat(getComputedStyle(strip).paddingRight))/2;
-    strip.scrollTo({left:Math.max(0,left),behavior:reduced.matches?'instant':'smooth'});
-    if (reduced.matches) updateNavigation();
-  }
-  navigation.forEach((b,i) => b.addEventListener('click',()=>select(i)));
-  strip.addEventListener('scroll',updateNavigation,{passive:true});
-  strip.addEventListener('keydown',e=>{
-    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key) || strip.tabIndex<0) return;
+  new ResizeObserver(updateTabIndex).observe(strip);
+  updateTabIndex();
+
+  strip.addEventListener('keydown', e => {
+    if (strip.tabIndex < 0 || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
     e.preventDefault();
-    let i = navigation.findIndex(b=>b.getAttribute('aria-pressed')==='true');
-    i = e.key==='Home'?0:e.key==='End'?choices.length-1:i+(e.key==='ArrowRight'?1:-1);
-    select(Math.max(0,Math.min(choices.length-1,i)));
+    const last = choices.length - 1;
+    const end = strip.scrollWidth - strip.clientWidth;
+    const current = Math.round(strip.scrollLeft / end * last);
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? last : current + (e.key === 'ArrowRight' ? 1 : -1);
+    const col = choices[Math.max(0, Math.min(last, next))];
+    const width = strip.clientWidth - parseFloat(getComputedStyle(strip).paddingRight);
+    const left = col.offsetLeft + (col.offsetWidth - width) / 2;
+    strip.scrollTo({left: Math.max(0, left), behavior: reduced.matches ? 'instant' : 'smooth'});
   });
-  new ResizeObserver(updateNavigation).observe(strip);
-  updateNavigation();
 
   document.querySelectorAll('.read').forEach(link=>{
     const modal=document.querySelector(link.hash);
