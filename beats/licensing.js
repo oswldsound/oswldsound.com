@@ -33,12 +33,22 @@
     const modal=document.querySelector(link.hash);
     if (!modal.showModal) return;
     const terms=modal.querySelector('.terms');
+    let pointerOpened = false;
+    const restoreHover = () => link.classList.remove('dismissed');
     link.addEventListener('click',e=>{
       e.preventDefault();
+      pointerOpened = e.detail > 0;
       // Safari may leave pointer focus on the scrollable comparison instead of the link.
       link.focus({preventScroll:true});
       modal.showModal();
       terms.scrollTop=0;
+    });
+    modal.addEventListener('close', () => {
+      if (!pointerOpened || modal.open) return;
+      // Preserve keyboard focus, but clear pointer feedback until the mouse moves again.
+      link.classList.add('dismissed');
+      link.addEventListener('pointermove', restoreHover, {once:true});
+      if (document.activeElement === link) link.blur();
     });
     modal.querySelector('.close').addEventListener('click',e=>{
       if (!modal.open) return;

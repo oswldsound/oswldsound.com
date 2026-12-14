@@ -10,8 +10,8 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid #b7b7bf;outline-offset:3px}
 @media(min-width:41rem){.excluded{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 a.read,.answer a{font-size:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#818186;text-underline-offset:4px}
-.beats-page a:hover{color:#D8D8DA}
-a.read:hover,.answer a:hover{text-decoration-color:currentColor}
+.beats-page a:not(.read):hover{color:#D8D8DA}
+.answer a:hover{text-decoration-color:currentColor}
 .store-link{margin-top:0;text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-size:.875rem;color:var(--muted);height:40px;margin-left:auto}
 .beats-page section{margin-top:36px}
 .beats-page h2{font-size:1rem}
@@ -40,7 +40,10 @@ a.read:hover,.answer a:hover{text-decoration-color:currentColor}
 .omitted{color:#76767d}
 a.read{color:var(--secondary);margin:9px 0 0;display:inline-flex;justify-self:start;align-items:center;min-height:44px;font-size:.9375rem;line-height:1.25}
 a.read:focus{outline:none}
-a.read:focus-visible{color:white;text-decoration-color:currentColor;text-decoration-thickness:3px}
+@media (hover:hover) and (pointer:fine){
+  a.read:hover:not(.dismissed){color:#D8D8DA;text-decoration-color:currentColor}
+}
+a.read:focus-visible{text-decoration-style:double;text-decoration-color:currentColor}
 .beats-page #faq{margin-top:32px}
 .q-size{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .q-size::after{content:"";display:block;flex:0 0 6px;width:6px;height:6px}
