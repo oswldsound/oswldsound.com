@@ -27,6 +27,8 @@
 <link rel="preconnect" href="https://player.beatstars.com" crossorigin>
 <style>html,body{background:#000;color-scheme:dark}</style>
 <link rel="stylesheet" href="/styles.css?v=20261208-2">
+<link rel="stylesheet" href="/beats/licensing.css?v=20261214-1">
+<script defer src="/beats/licensing.js?v=20261214-1"></script>
 </head>
 <body class="beats-page">
 <main>
@@ -37,73 +39,296 @@
 
   <div class="player" aria-label="Beats de Oswld Sound">
     <iframe src="https://player.beatstars.com/?storeId=145914" title="Reproductor de BeatStars de Oswld Sound" allow="autoplay"></iframe>
-    <a class="store-link" href="https://player.beatstars.com/?storeId=145914" target="_blank" rel="noopener noreferrer">Abrir la tienda en BeatStars</a>
   </div>
 
-  <section aria-labelledby="faq-title">
-    <h2 id="faq-title">Licencias</h2>
-    <div class="faq">
-      <details>
-        <summary>¿Cuál es la diferencia entre las licencias Standard, Unlimited y Exclusive?</summary>
-        <div class="answer">
-          <p><strong>Standard:</strong> WAV y MP3 · 100.000 reproducciones · 1 videoclip · Distribución y publishing · Actuaciones en directo</p>
-          <p><strong>Unlimited:</strong> + Multitracks · Reproducciones ilimitadas · Videoclips ilimitados · Emisión en radio</p>
-          <p><strong>Exclusive:</strong> + El beat se retira de la tienda · Content ID</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Cuál es la diferencia entre las licencias Exclusive y Non-Exclusive?</summary>
-        <div class="answer">
-          <p><strong>Non-Exclusive:</strong> El beat puede licenciarse a otros artistas.</p>
-          <p><strong>Exclusive:</strong> La licencia se concede en exclusiva a un solo artista y no se emitirán nuevas licencias después de la compra. Obtienes la propiedad íntegra de la grabación sonora (el máster), mientras que la composición musical subyacente sigue compartida según los porcentajes establecidos en el contrato.</p>
-        </div>
-      </details>
-      <details>
-        <summary>¿Puedo publicar mi canción en plataformas de streaming?</summary>
-        <div class="answer">Sí. Puedes publicar tu canción en plataformas como Spotify y Apple Music, de acuerdo con las condiciones de tu licencia.</div>
-      </details>
-      <details>
-        <summary>¿Utilizas samples sin autorización?</summary>
-        <div class="answer">No. Solo utilizo samples libres de regalías y autorizados para uso comercial.</div>
-      </details>
-      <details>
-        <summary>¿Puedo registrar mi canción en Content ID?</summary>
-        <div class="answer">Sí, pero solo con una licencia Exclusive.</div>
-      </details>
+  <section id="licensing" aria-labelledby="licensing-title">
+    <div class="heading">
+      <h2 id="licensing-title">Licencias</h2>
+      <div class="pager" role="group" aria-label="Elige una licencia"><button type="button" aria-label="Mostrar Standard" aria-pressed="true" data-slide="0"></button><button type="button" aria-label="Mostrar Unlimited" aria-pressed="false" data-slide="1"></button><button type="button" aria-label="Mostrar Exclusive" aria-pressed="false" data-slide="2"></button></div>
+      <a class="store-link" href="https://player.beatstars.com/?storeId=145914" target="_blank" rel="noopener noreferrer" aria-label="Abrir la tienda en BeatStars en otra pestaña">BeatStars<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6.5 3H2.75v10.25H13V9.5M9 2.5h4.5V7M13 3 7 9"/></svg></a>
+    </div>
+    <div class="rail">
+      <div class="offers" role="region" aria-label="Comparar licencias" tabindex="0">
+        <article class="option" aria-labelledby="standard-name">
+          <h3 id="standard-name">Standard</h3>
+          <div class="rate"><span class="price">$50</span></div>
+          <ul><li>WAV y MP3</li><li>100.000 reproducciones</li><li>1 videoclip monetizado</li><li class="omitted"><span class="excluded">Sin emisión en radio</span></li><li class="omitted"><span class="excluded">Sin Content ID</span></li></ul>
+          <a class="read" href="#standard-terms" aria-label="Leer licencia Standard" aria-haspopup="dialog">Leer licencia</a>
+        </article>
+        <article class="option" aria-labelledby="unlimited-name">
+          <h3 id="unlimited-name">Unlimited</h3>
+          <div class="rate"><span class="price">$150</span></div>
+          <ul><li>WAV, MP3 y Multitracks</li><li>Reproducciones ilimitadas</li><li>Videoclips monetizados ilimitados</li><li>Emisión en radio</li><li class="omitted"><span class="excluded">Sin Content ID</span></li></ul>
+          <a class="read" href="#unlimited-terms" aria-label="Leer licencia Unlimited" aria-haspopup="dialog">Leer licencia</a>
+        </article>
+        <article class="option" aria-labelledby="exclusive-name">
+          <h3 id="exclusive-name">Exclusive</h3>
+          <div class="rate"><span class="price">$500</span></div>
+          <ul><li>WAV, MP3 y Multitracks</li><li>Reproducciones ilimitadas</li><li>Videoclips monetizados ilimitados</li><li>Emisión en radio</li><li>Content ID</li><li>Beat retirado de la tienda</li></ul>
+          <a class="read" href="#exclusive-terms" aria-label="Leer licencia Exclusive" aria-haspopup="dialog">Leer licencia</a>
+        </article>
+      </div>
     </div>
   </section>
-
-  <section aria-labelledby="purchasing-title">
-    <h2 id="purchasing-title">Compras</h2>
-    <div class="faq">
-      <details>
-        <summary>¿Cómo puedo comprar un beat y consultar las condiciones de la licencia?</summary>
-        <div class="answer">Haz clic en "ADD" en el beat que quieras, continúa hasta "Checkout" y selecciona "Review License" para leer las condiciones antes de completar la compra.</div>
+  <section id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Preguntas frecuentes</h2>
+    <div class="faq-frame">
+      <div class="faq">
+      <details name="beat-faq">
+        <summary>¿Cómo compro un beat?</summary>
+        <div class="answer">Pulsa “ADD” junto al beat, elige una licencia y ve a “Checkout”. En “Review License” puedes leer el contrato completo antes de pagar.</div>
       </details>
-      <details>
-        <summary>¿Qué archivos incluye la compra?</summary>
-        <div class="answer">La compra incluye archivos WAV y MP3 sin tag, pistas individuales (incluidas con las licencias Unlimited y Exclusive), un documento con información del beat y un contrato de licencia.</div>
+      <details name="beat-faq">
+        <summary>¿Qué recibiré?</summary>
+        <div class="answer">Recibirás los archivos de audio sin tag, la información del beat y el contrato de licencia al instante, en la página del recibo y por correo.</div>
       </details>
-      <details>
-        <summary>¿Cómo recibo los archivos?</summary>
-        <div class="answer">Tendrás acceso inmediato a los archivos después de la compra, tanto en la página del recibo como por correo.</div>
+      <details name="beat-faq">
+        <summary>¿Los samples están autorizados?</summary>
+        <div class="answer">Sí. Solo utilizo samples libres de regalías y autorizados para uso comercial.</div>
       </details>
-      <details>
-        <summary>¿Se admiten devoluciones?</summary>
-        <div class="answer">Solo se contemplan devoluciones en caso de archivos ausentes o incorrectos, o pedidos duplicados, de acuerdo con las condiciones de BeatStars y la legislación aplicable.</div>
+      <details name="beat-faq">
+        <summary>¿Qué pasa si supero el límite de reproducciones?</summary>
+        <div class="answer">Si tu canción supera las 100.000 reproducciones con la licencia Standard, escríbeme a <a href="mailto:os@oswldsound.com">os@oswldsound.com</a> para pasar a Unlimited con descuento.</div>
       </details>
+      <details name="beat-faq">
+        <summary>¿Puedo solicitar un reembolso?</summary>
+        <div class="answer">Valoro las solicitudes de reembolso si faltan archivos, son incorrectos o el pedido está duplicado, según las condiciones de BeatStars y la ley aplicable.</div>
+      </details>
+      </div>
+      <div class="faq-size" aria-hidden="true" inert>
+        <div><div class="q-size">¿Cómo compro un beat?</div><div class="q-size">¿Qué recibiré?</div><div class="q-size">¿Los samples están autorizados?</div><div class="q-size">¿Qué pasa si supero el límite de reproducciones?</div><div class="q-size">¿Puedo solicitar un reembolso?</div></div>
+        <div class="answer-size"><div class="answer">Pulsa “ADD” junto al beat, elige una licencia y ve a “Checkout”. En “Review License” puedes leer el contrato completo antes de pagar.</div><div class="answer">Recibirás los archivos de audio sin tag, la información del beat y el contrato de licencia al instante, en la página del recibo y por correo.</div><div class="answer">Sí. Solo utilizo samples libres de regalías y autorizados para uso comercial.</div><div class="answer">Si tu canción supera las 100.000 reproducciones con la licencia Standard, escríbeme a <span class="email-size">os@oswldsound.com</span> para pasar a Unlimited con descuento.</div><div class="answer">Valoro las solicitudes de reembolso si faltan archivos, son incorrectos o el pedido está duplicado, según las condiciones de BeatStars y la ley aplicable.</div></div>
+      </div>
     </div>
   </section>
-
-  <section aria-labelledby="custom-title">
-    <h2 id="custom-title">Personalizados</h2>
-    <div class="faq">
-      <details>
-        <summary>¿Aceptas encargos de producción personalizados?</summary>
-        <div class="answer">Sí. Para encargos personalizados o cualquier otra duda, escríbeme a <a href="mailto:os@oswldsound.com">os@oswldsound.com</a>.</div>
-      </details>
-    </div>
-  </section>
+  <footer>
+    <a class="instagram" href="https://www.instagram.com/oswldsound/" target="_blank" rel="noopener noreferrer" aria-label="Oswld Sound en Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5.8"/>
+        <circle cx="12" cy="12" r="4.65"/>
+        <circle cx="17.95" cy="6.05" r="1.25" fill="currentColor" stroke="none"/>
+      </svg>
+    </a>
+  </footer>
 </main>
+
+<dialog class="agreement" id="standard-terms" aria-labelledby="standard-title">
+  <div class="legal">
+    <div class="bar">
+      <h2 id="standard-title" lang="en">Non-Exclusive Standard License Agreement</h2>
+      <a class="close" href="#licensing" aria-label="Cerrar licencia Standard"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+    </div>
+    <div class="terms" tabindex="0" role="region" aria-labelledby="standard-title" autofocus>
+      <p class="sample-note">Modelo en inglés. Al comprar, los campos entre corchetes se completan con los datos de tu pedido.</p>
+      <div lang="en">
+        <p><strong>Oswld Sound</strong> (the "Producer") and <span class="field">[Buyer’s full name]</span>, residing at <span class="field">[Buyer’s address]</span> (the "Licensee"), enter into this Agreement on <span class="field">[Purchase date and time]</span> (the "Effective Date"). It covers the instrumental <span class="field">[Beat title]</span> (the "Beat").</p>
+        <h3>1. License Fee</h3>
+        <p>The license takes effect when the Licensee accepts this Agreement and pays the one-time fee of <span class="field">[Price paid in USD]</span> in full.</p>
+        <h3>2. Delivery</h3>
+        <p>After acceptance and payment, the Producer will email the Licensee a download link for the untagged Beat (<strong>WAV &amp; MP3</strong>).</p>
+        <h3>3. Term and Territory</h3>
+        <p>This license applies <strong>worldwide, in perpetuity</strong>, unless terminated under this Agreement.</p>
+        <h3>4. Use of the Beat</h3>
+        <p>The Licensee may record their lyrics over the Beat to create <strong>one song</strong> (the "New Song"), consisting of one new composition and one new master recording. The Licensee may change the Beat's arrangement, length, tempo or pitch for that song.</p>
+        <p>This license is non-exclusive. The Producer may license the Beat to others until the exclusive rights are sold. The Producer must preserve this license on its existing terms in any exclusive sale agreement.</p>
+        <h3>5. Sales and Streaming</h3>
+        <p>The Licensee may release, distribute and promote the New Song commercially or non-commercially, alone or as part of a mixtape, EP, album or compilation.</p>
+        <p>The Licensee may sell up to <strong>5,000 copies</strong> in total across physical sales and digital downloads. Streaming and monetization on platforms such as Spotify and Apple Music are permitted subject to Section 9.</p>
+        <h3>6. Performances</h3>
+        <p>The Licensee may perform the New Song publicly, with or without payment, including at live events and on live streams.</p>
+        <h3>7. Music Video and Promotional Clips</h3>
+        <p>The Licensee may create <strong>one monetized music video</strong> of any length for the New Song (the "Music Video"). Monetization is optional. The Licensee may broadcast it on television and distribute it online.</p>
+        <p>The Licensee may also post <strong>unlimited short promotional clips</strong> on social media, including Reels, TikTok and Shorts. These clips do not count as additional music videos or toward the audio streaming limit in Section 9.</p>
+        <p>This license excludes radio broadcast rights and any synchronization rights beyond those granted above.</p>
+        <h3>8. Content ID</h3>
+        <p>The Licensee may not register the Beat or the New Song with YouTube Content ID or similar systems, directly or through a distributor or other third party. This does not restrict monetization under Sections 5 and 7.</p>
+        <p>For incorrect copyright claims, the Licensee may email <a href="mailto:os@oswldsound.com">os@oswldsound.com</a>. The Producer will make reasonable efforts to help resolve them.</p>
+        <h3>9. Streaming Limit and Upgrade</h3>
+        <p>The license covers <strong>100,000 audio streams in total</strong> across music streaming services such as Spotify, Apple Music and YouTube Music. Each play reported as an audio stream counts once, whether monetized or not. Video views, including views of the Music Video and promotional clips, do not count.</p>
+        <p>Once the limit is exceeded, the Licensee has <strong>15 calendar days</strong> to upgrade to Unlimited, if available, or remove the New Song from all music streaming services. Audio streaming remains authorized during this grace period.</p>
+        <p>To request a discounted upgrade, email <a href="mailto:os@oswldsound.com">os@oswldsound.com</a>. The Producer will confirm the price in writing. The upgrade covers only the same New Song under the Unlimited terms offered on the Effective Date.</p>
+        <p>After the grace period, further audio streaming without an upgrade is unauthorized and Section 15 applies.</p>
+        <h3>10. Restrictions</h3>
+        <p>The Licensee may not transfer this license, distribute or sell the Beat on its own, or authorize anyone to sample any part of the Beat or the New Song.</p>
+        <p>Distributors, musicians, engineers and other service providers may act on the Licensee's behalf solely to create and release the New Song. The Licensee may share the Beat files with them as needed for that purpose.</p>
+        <h3>11. Ownership</h3>
+        <p>The Producer owns the Beat, its original recording and the music the Producer composed. Third parties retain their rights in their own materials.</p>
+        <p>As between the parties, the Licensee owns <strong>the master recording of the New Song</strong>, subject to this Agreement. The Producer receives <strong>no master royalties</strong> from authorized uses. The Licensee retains ownership of their lyrics and other original music they created alone.</p>
+        <p>The Licensee may not register the Beat with any copyright office or claim ownership of music written or controlled by the Producer. Each party may register their share of the New Song's composition under Section 12.</p>
+        <p>The Licensee must sign and deliver documents reasonably necessary to confirm or protect the Producer's rights under this Agreement. If the Licensee fails to do so within <strong>five days</strong> of receiving the Producer's request, the Licensee appoints the Producer as attorney-in-fact solely to sign, deliver and register those documents on the Licensee's behalf.</p>
+        <h3>12. Publishing</h3>
+        <p>The Licensee and <strong>Oswaldo Alberto Zorrilla</strong> (BMI, IPI #1104041139) each own <strong>50% of the New Song's composition</strong>, including 50% of the writer's share and 50% of the publisher's share. BeatStars Publishing Worldwide (BMI, IPI #1031928579) administers the Producer's publishing share as provided in the applicable administration agreement.</p>
+        <h3>13. Mechanical License</h3>
+        <p>The Producer will grant or arrange the necessary mechanical licenses for any part of the New Song's composition the Producer wrote, composed, owns or controls, alone or with others. This includes rights held indirectly through an entity in which the Producer has an interest.</p>
+        <p>The Licensee must pay the Producer's share of mechanical royalties at 100% of the applicable U.S. statutory rate for U.S. sales and at the full applicable Canadian mechanical licensing rate for Canadian sales. Neither rate is subject to an album or EP cap. Elsewhere, the prevailing local industry rate on the Effective Date applies.</p>
+        <p>Payments already made on the Licensee's behalf for the same royalties count toward this obligation. Mechanical royalties are separate from master royalties and do not change the split in Section 12.</p>
+        <h3>14. Credit</h3>
+        <p>All physical and digital releases, record labels and the Music Video description must include the credit <strong>Produced by Oswld Sound</strong>.</p>
+        <p>The Licensee must check credits and use best efforts to correct errors or omissions promptly. The Licensee may use and authorize others to use the Producer's approved name, likeness and biography solely to distribute and promote the New Song.</p>
+        <h3>15. Breach by the Licensee</h3>
+        <p><strong>a. Notice.</strong> The Licensee has <strong>five business days</strong> to remedy a breach after receiving written notice from the Producer or an authorized representative. If the breach continues, the Producer may terminate this Agreement and the rights granted. For excess streams, this process begins only after the grace period in Section 9.</p>
+        <p><strong>b. Unauthorized use.</strong> The Licensee is liable to the Producer for all proceeds from unauthorized commercial use or sale of the Beat or New Song, including proceeds collected on the Licensee's behalf.</p>
+        <p><strong>c. Remedies.</strong> If an actual or threatened breach could cause irreparable harm, the Producer may seek injunctive relief, damages and other available remedies. To the extent permitted by law, the Licensee is responsible for resulting losses and reasonable enforcement costs, including court costs and attorneys' fees.</p>
+        <h3>16. Warranties, Samples and Indemnification</h3>
+        <p><strong>a. Authority.</strong> The Producer warrants that they can grant this license. Subject to the express warranties here and mandatory legal protections, the Beat is provided "as is" without any guarantee of fitness for a particular purpose.</p>
+        <p><strong>b. Samples.</strong> The Producer warrants that all samples, loops and third-party materials they included in the Beat are authorized for the licensed uses. The Producer must obtain and pay for those permissions and disclose relevant restrictions to the Licensee.</p>
+        <p>The Licensee must obtain and pay for permissions required for anything they add. Each party warrants that their contributions and the authorized uses of those contributions do not infringe third-party rights or constitute defamation.</p>
+        <p><strong>c. Claims.</strong> If a third-party claim results in a final judgment, the party whose breach caused it must indemnify the other for resulting losses, liabilities and reasonable legal costs. This includes breaches by anyone acting on that party's behalf.</p>
+        <p>The party seeking indemnification must promptly notify the other in writing. The other party may participate in the defense at its own expense with counsel of its choice. To the extent permitted by law, the Licensee may not seek injunctive or other equitable relief for breach of this Agreement.</p>
+        <h3>17. General Terms</h3>
+        <p><strong>Notices.</strong> Written notices may be emailed to <a href="mailto:os@oswldsound.com">os@oswldsound.com</a> for the Producer or the checkout email address for the Licensee. Either party may update their address in writing. Notices take effect on delivery to the designated address.</p>
+        <p><strong>Breach by the Producer.</strong> The Producer has <strong>30 days</strong> after receiving written notice to remedy a breach. If more time is reasonably needed, the Producer must begin within 30 days and diligently complete the remedy. A breach becomes material only if the Producer fails to meet these requirements.</p>
+        <p><strong>Governing law.</strong> Spanish law governs this Agreement. Spanish courts have exclusive jurisdiction, subject to mandatory law and jurisdiction rules. All non-waivable rights remain protected.</p>
+        <p><strong>Entire agreement.</strong> This Agreement replaces prior oral and written agreements between the parties concerning this license. Changes and waivers require both parties' written agreement, including by email. If a provision is unenforceable, the rest remains in effect.</p>
+        <p><strong>Acceptance.</strong> The parties may sign separate copies, including electronically, which together form one agreement. The Licensee may also accept this Agreement by confirming at checkout that they have read and accepted the terms and by paying in full. The Licensee may seek independent legal advice before accepting.</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="agreement" id="unlimited-terms" aria-labelledby="unlimited-title">
+  <div class="legal">
+    <div class="bar">
+      <h2 id="unlimited-title" lang="en">Non-Exclusive Unlimited License Agreement</h2>
+      <a class="close" href="#licensing" aria-label="Cerrar licencia Unlimited"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+    </div>
+    <div class="terms" tabindex="0" role="region" aria-labelledby="unlimited-title" autofocus>
+      <p class="sample-note">Modelo en inglés. Al comprar, los campos entre corchetes se completan con los datos de tu pedido.</p>
+      <div lang="en">
+        <p><strong>Oswld Sound</strong> (the "Producer") and <span class="field">[Buyer’s full name]</span>, residing at <span class="field">[Buyer’s address]</span> (the "Licensee"), enter into this Agreement on <span class="field">[Purchase date and time]</span> (the "Effective Date"). It covers the instrumental <span class="field">[Beat title]</span> (the "Beat").</p>
+        <h3>1. License Fee</h3>
+        <p>The license takes effect when the Licensee accepts this Agreement and pays the one-time fee of <span class="field">[Price paid in USD]</span> in full.</p>
+        <h3>2. Delivery</h3>
+        <p>After acceptance and payment, the Producer will email the Licensee a download link for the untagged Beat (<strong>WAV, MP3 &amp; Multitracks</strong>).</p>
+        <h3>3. Term and Territory</h3>
+        <p>This license applies <strong>worldwide, in perpetuity</strong>, unless terminated under this Agreement.</p>
+        <h3>4. Use of the Beat</h3>
+        <p>The Licensee may record their lyrics over the Beat to create <strong>one song</strong> (the "New Song"), consisting of one new composition and one new master recording. The Licensee may change the Beat's arrangement, length, tempo or pitch for that song.</p>
+        <p>This license is non-exclusive. The Producer may license the Beat to others until the exclusive rights are sold. The Producer must preserve this license on its existing terms in any exclusive sale agreement.</p>
+        <h3>5. Sales and Streaming</h3>
+        <p>The Licensee may release, distribute and promote the New Song commercially or non-commercially, alone or as part of a mixtape, EP, album or compilation.</p>
+        <p>The Licensee may sell <strong>unlimited physical copies and digital downloads</strong> of the New Song. Streaming and monetization on platforms such as Spotify and Apple Music are permitted under Section 9.</p>
+        <h3>6. Performances</h3>
+        <p>The Licensee may perform the New Song publicly, with or without payment, including at live events and on live streams.</p>
+        <h3>7. Music Videos, Promotional Clips and Radio Broadcast</h3>
+        <p>The Licensee may create <strong>unlimited monetized music videos</strong> of any length for the New Song (each a "Music Video"). Monetization is optional. The Licensee may broadcast them on television and distribute them online, including on YouTube and Vevo.</p>
+        <p>The Licensee may also post <strong>unlimited short promotional clips</strong> of the New Song on social media, including Reels, TikTok and Shorts.</p>
+        <p>The Licensee has <strong>unlimited radio broadcast rights</strong> for the New Song on terrestrial and satellite radio. The Licensee may also use the New Song in podcasts, video game streams and other live streams.</p>
+        <p>No other synchronization rights are granted.</p>
+        <h3>8. Content ID</h3>
+        <p>The Licensee may not register the Beat or the New Song with YouTube Content ID or similar systems, directly or through a distributor or other third party. This does not restrict monetization under Sections 5 and 7.</p>
+        <p>For incorrect copyright claims, the Licensee may email <a href="mailto:os@oswldsound.com">os@oswldsound.com</a>. The Producer will make reasonable efforts to help resolve them.</p>
+        <h3>9. Unlimited Streams</h3>
+        <p>The license covers <strong>unlimited streams</strong> of the New Song in audio and video formats across all platforms, whether monetized or not.</p>
+        <h3>10. Restrictions</h3>
+        <p>The Licensee may not transfer this license, distribute or sell the Beat or its Multitracks as standalone files, or authorize anyone to sample any part of the Beat or the New Song.</p>
+        <p>Distributors, musicians, engineers and other service providers may act on the Licensee's behalf solely to create and release the New Song. The Licensee may share the Beat and its Multitracks with them as needed for that purpose.</p>
+        <h3>11. Ownership</h3>
+        <p>The Producer owns the Beat, its original recording and the music the Producer composed. Third parties retain their rights in their own materials.</p>
+        <p>As between the parties, the Licensee owns <strong>the master recording of the New Song</strong>, subject to this Agreement. The Producer receives <strong>no master royalties</strong> from authorized uses. The Licensee retains ownership of their lyrics and other original music they created alone.</p>
+        <p>The Licensee may not register the Beat with any copyright office or claim ownership of music written or controlled by the Producer. Each party may register their share of the New Song's composition under Section 12.</p>
+        <p>The Licensee must sign and deliver documents reasonably necessary to confirm or protect the Producer's rights under this Agreement. If the Licensee fails to do so within <strong>five days</strong> of receiving the Producer's request, the Licensee appoints the Producer as attorney-in-fact solely to sign, deliver and register those documents on the Licensee's behalf.</p>
+        <h3>12. Publishing</h3>
+        <p>The Licensee and <strong>Oswaldo Alberto Zorrilla</strong> (BMI, IPI #1104041139) each own <strong>50% of the New Song's composition</strong>, including 50% of the writer's share and 50% of the publisher's share. BeatStars Publishing Worldwide (BMI, IPI #1031928579) administers the Producer's publishing share as provided in the applicable administration agreement.</p>
+        <h3>13. Mechanical License</h3>
+        <p>The Producer will grant or arrange the necessary mechanical licenses for any part of the New Song's composition the Producer wrote, composed, owns or controls, alone or with others. This includes rights held indirectly through an entity in which the Producer has an interest.</p>
+        <p>The Licensee must pay the Producer's share of mechanical royalties at 100% of the applicable U.S. statutory rate for U.S. sales and at the full applicable Canadian mechanical licensing rate for Canadian sales. Neither rate is subject to an album or EP cap. Elsewhere, the prevailing local industry rate on the Effective Date applies.</p>
+        <p>Payments already made on the Licensee's behalf for the same royalties count toward this obligation. Mechanical royalties are separate from master royalties and do not change the split in Section 12.</p>
+        <h3>14. Credit</h3>
+        <p>The credit <strong>Produced by Oswld Sound</strong> must appear on all physical and digital releases, on record labels and in the description of each Music Video.</p>
+        <p>The Licensee must check credits and use best efforts to correct errors or omissions promptly. The Licensee may use and authorize others to use the Producer's approved name, likeness and biography solely to distribute and promote the New Song.</p>
+        <h3>15. Breach by the Licensee</h3>
+        <p><strong>a. Notice.</strong> The Licensee has <strong>five business days</strong> to remedy a breach after receiving written notice from the Producer or an authorized representative. If the breach continues, the Producer may terminate this Agreement and the rights granted.</p>
+        <p><strong>b. Unauthorized use.</strong> The Licensee is liable to the Producer for all proceeds from unauthorized commercial use or sale of the Beat or New Song, including proceeds collected on the Licensee's behalf.</p>
+        <p><strong>c. Remedies.</strong> If an actual or threatened breach could cause irreparable harm, the Producer may seek injunctive relief, damages and other available remedies. To the extent permitted by law, the Licensee is responsible for resulting losses and reasonable enforcement costs, including court costs and attorneys' fees.</p>
+        <h3>16. Warranties, Samples and Indemnification</h3>
+        <p><strong>a. Authority.</strong> The Producer warrants that they can grant this license. Subject to the express warranties here and mandatory legal protections, the Beat is provided "as is" without any guarantee of fitness for a particular purpose.</p>
+        <p><strong>b. Samples.</strong> The Producer warrants that all samples, loops and third-party materials they included in the Beat are authorized for the licensed uses. The Producer must obtain and pay for those permissions and disclose relevant restrictions to the Licensee.</p>
+        <p>The Licensee must obtain and pay for permissions required for anything they add. Each party warrants that their contributions and the authorized uses of those contributions do not infringe third-party rights or constitute defamation.</p>
+        <p><strong>c. Claims.</strong> If a third-party claim results in a final judgment, the party whose breach caused it must indemnify the other for resulting losses, liabilities and reasonable legal costs. This includes breaches by anyone acting on that party's behalf.</p>
+        <p>The party seeking indemnification must promptly notify the other in writing. The other party may participate in the defense at its own expense with counsel of its choice. To the extent permitted by law, the Licensee may not seek injunctive or other equitable relief for breach of this Agreement.</p>
+        <h3>17. General Terms</h3>
+        <p><strong>Notices.</strong> Written notices may be emailed to <a href="mailto:os@oswldsound.com">os@oswldsound.com</a> for the Producer or the checkout email address for the Licensee. Either party may update their address in writing. Notices take effect on delivery to the designated address.</p>
+        <p><strong>Breach by the Producer.</strong> The Producer has <strong>30 days</strong> after receiving written notice to remedy a breach. If more time is reasonably needed, the Producer must begin within 30 days and diligently complete the remedy. A breach becomes material only if the Producer fails to meet these requirements.</p>
+        <p><strong>Governing law.</strong> Spanish law governs this Agreement. Spanish courts have exclusive jurisdiction, subject to mandatory law and jurisdiction rules. All non-waivable rights remain protected.</p>
+        <p><strong>Entire agreement.</strong> This Agreement replaces prior oral and written agreements between the parties concerning this license. Changes and waivers require both parties' written agreement, including by email. If a provision is unenforceable, the rest remains in effect.</p>
+        <p><strong>Acceptance.</strong> The parties may sign separate copies, including electronically, which together form one agreement. The Licensee may also accept this Agreement by confirming at checkout that they have read and accepted the terms and by paying in full. The Licensee may seek independent legal advice before accepting.</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="agreement" id="exclusive-terms" aria-labelledby="exclusive-title">
+  <div class="legal">
+    <div class="bar">
+      <h2 id="exclusive-title" lang="en">Exclusive Rights Sale Agreement</h2>
+      <a class="close" href="#licensing" aria-label="Cerrar licencia Exclusive"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+    </div>
+    <div class="terms" tabindex="0" role="region" aria-labelledby="exclusive-title" autofocus>
+      <p class="sample-note">Modelo en inglés. Al comprar, los campos entre corchetes se completan con los datos de tu pedido.</p>
+      <div lang="en">
+        <p><strong>Oswld Sound</strong> (the "Producer") and <span class="field">[Buyer’s full name]</span>, residing at <span class="field">[Buyer’s address]</span> (the "Purchaser"), enter into this Agreement on <span class="field">[Purchase date and time]</span> (the "Effective Date"). It covers the instrumental <span class="field">[Beat title]</span> (the "Beat").</p>
+        <h3>1. Fee and Producer Royalty</h3>
+        <p>The sale takes effect only when the Purchaser accepts this Agreement and pays the one-time fee of <span class="field">[Price paid in USD]</span> in full. Until then, the Purchaser may not use the Beat under this Agreement.</p>
+        <p>Each new sound recording incorporating the Beat under this Agreement is a "New Master." In addition to the fee, the Purchaser must pay the Producer <strong>three producer points (3% of Net Receipts)</strong> from each New Master (the "Producer Royalty").</p>
+        <p><strong>Net Receipts</strong> include all income from a New Master received by, credited to or collected on behalf of the Purchaser. Sources include sales, downloads, streaming, advances, licensing fees and performance income attributable to the recording.</p>
+        <p>The Purchaser may not deduct recording, production, mixing, mastering, marketing, promotion or other expenses. Each amount counts only once. Earnings used to recoup an advance already included in Net Receipts do not count again.</p>
+        <p>The Producer Royalty is the Producer's only share of master income under this Agreement. It does not give the Producer an ownership interest in any New Master. Composition income is separate and governed by Sections 4 and 5.</p>
+        <h3>2. Delivery</h3>
+        <p>After acceptance and payment, the Producer will email the Purchaser a download link for the untagged Beat (<strong>WAV, MP3 &amp; Multitracks</strong>).</p>
+        <h3>3. Exclusive Rights</h3>
+        <p><strong>a. Ownership.</strong> Once the sale takes effect, the Producer assigns to the Purchaser <strong>100% of the Producer's rights in the original sound recording of the Beat</strong> (the "Beat Master"). This transfer applies <strong>worldwide, in perpetuity</strong>, subject to this Agreement and prior licenses. As between the parties, the Purchaser also owns each New Master.</p>
+        <p>The transfer excludes the underlying musical composition of the Beat (the "Composition"). Third parties retain their rights in their own materials.</p>
+        <p><strong>b. Beat removed from store.</strong> Once the sale takes effect, the Producer will remove the Beat from all stores under the Producer's control and stop selling, licensing or offering upgrades for the Beat. Earlier licenses remain valid on their original terms under Section 12.</p>
+        <p><strong>c. Creative use.</strong> The Purchaser may create multiple New Masters. Each new musical composition that incorporates the Composition under this Agreement is a "New Composition." The Purchaser may add lyrics, vocals and instruments and adjust the Beat's arrangement, length, tempo or pitch for these recordings.</p>
+        <p>Any other change to the Composition or use of it separately from the Beat Master requires the Producer's written consent. The Purchaser may not imply that the Producer endorses the Purchaser or any product or service.</p>
+        <p><strong>d. Commercial use.</strong> The Purchaser may reproduce, promote, sell, distribute, publicly perform, license, sublicense, transfer and monetize the Beat Master and New Masters in any medium. The Purchaser may authorize others to do so and collect the resulting income. The Purchaser has no obligation to release a recording. Any transfer must preserve prior licenses and the Producer's rights to royalties, statements and audits under this Agreement.</p>
+        <p>These rights include <strong>unlimited physical copies and digital downloads</strong>, <strong>unlimited streams</strong> of audio and video, live performances and <strong>unlimited radio broadcast rights</strong> on terrestrial and satellite radio. They also cover podcasts, video game streams and other live streams.</p>
+        <p>The Purchaser may synchronize the recordings with audiovisual works, including <strong>unlimited monetized music videos</strong> of any length and unlimited short promotional clips. Monetization is optional. The Purchaser may broadcast these works on television and distribute them online.</p>
+        <p><strong>e. Content ID.</strong> The Purchaser may register eligible New Masters with YouTube Content ID or similar systems, subject to each platform's rules and prior licenses. The Purchaser must respect uses authorized by earlier licenses. The Purchaser must promptly release incorrect claims they make and instruct their provider to do the same.</p>
+        <h3>4. Mechanical License</h3>
+        <p>The Producer will grant or arrange the necessary mechanical licenses for any part of the Composition or a New Composition the Producer wrote, composed, owns or controls, alone or with others. This includes rights held indirectly through an entity in which the Producer has an interest.</p>
+        <p>The Purchaser must pay the Producer's share of mechanical royalties at 100% of the applicable U.S. statutory rate for U.S. sales and at the full applicable Canadian mechanical licensing rate for Canadian sales. Neither rate is subject to an album or EP cap. Elsewhere, the prevailing local industry rate on the Effective Date applies.</p>
+        <p>Payments already made on the Purchaser's behalf for the same royalties count toward this obligation. Mechanical royalties are separate from the Producer Royalty and do not change the split in Section 5.</p>
+        <h3>5. Publishing</h3>
+        <p>The Purchaser and <strong>Oswaldo Alberto Zorrilla</strong> (BMI, IPI #1104041139) each own <strong>50% of each New Composition</strong>, including 50% of the writer's share and 50% of the publisher's share. BeatStars Publishing Worldwide (BMI, IPI #1031928579) administers the Producer's publishing share as provided in the applicable administration agreement.</p>
+        <h3>6. Credit</h3>
+        <p>The credit <strong>Produced by Oswld Sound</strong> must appear on all physical and digital releases, on record labels and in the description of each music video featuring the Beat Master or a New Master.</p>
+        <p>The Purchaser must check credits and use best efforts to correct errors or omissions promptly. The Purchaser may use and authorize others to use the Producer's approved name, likeness and biography solely to distribute and promote these recordings.</p>
+        <h3>7. Accounting and Payments</h3>
+        <p>Within <strong>30 days after each calendar quarter ends</strong> (March 31, June 30, September 30 and December 31), the Purchaser must send the Producer a statement and pay any outstanding Producer Royalty.</p>
+        <p>Each statement must show Net Receipts by New Master and source, the 3% calculation, direct payments and the balance due. Distributor statements may be used if they include this information.</p>
+        <p>The Purchaser may arrange direct payments through a distributor or payment service. Amounts paid directly to the Producer for the same royalty count toward the balance due. The Purchaser remains responsible for reporting and paying any shortfall.</p>
+        <p>If the Purchaser audits a third party and recovers money, the Producer's corresponding share of the net recovery is due within <strong>seven business days</strong> after the audit. Failure to provide the required statements is a material breach subject to Section 11.</p>
+        <h3>8. Audits</h3>
+        <p>The Producer may audit the Purchaser's records of master and composition royalties under this Agreement. The Producer pays for the audit and may appoint a certified public accountant or attorney to conduct it.</p>
+        <p>The Producer must give at least <strong>30 days' written notice</strong>. Audits take place where the Purchaser keeps the records. Each statement may be audited once, within <strong>24 months</strong> of issue. The Producer may bring an action concerning a statement within <strong>24 months</strong> of its due date.</p>
+        <p>The Purchaser must pay any shortfall within <strong>seven business days</strong> after the audit. Failure to provide access to the relevant records is a material breach subject to Section 11.</p>
+        <h3>9. Force Majeure</h3>
+        <p>An unforeseen event beyond the Producer's reasonable control may prevent or materially delay performance or make it commercially impracticable. In that case, the Producer may suspend the affected obligations for the duration of the disruption by giving reasonable written notice. Examples include natural disasters, labor disputes and destruction of equipment. Delays caused by such events do not constitute a breach by the Producer.</p>
+        <h3>10. Termination</h3>
+        <p>If the Purchaser fails to remedy a breach within the period in Section 11, the Producer may give written notice suspending the Producer's obligations while the breach continues or terminating this Agreement and the rights granted under it.</p>
+        <p>Termination does not cancel payment or reporting obligations for prior uses or the right to audit those amounts. It does not affect licenses granted before the exclusive sale.</p>
+        <h3>11. Breach by the Purchaser</h3>
+        <p><strong>a. Notice.</strong> The Purchaser has <strong>five business days</strong> to remedy a breach after receiving written notice from the Producer or an authorized representative. If the breach continues, Section 10 applies.</p>
+        <p><strong>b. Unauthorized use.</strong> The Purchaser is liable to the Producer for all proceeds from unauthorized commercial use or sale of the Beat, any New Master or any New Composition, including proceeds collected on the Purchaser's behalf.</p>
+        <p><strong>c. Remedies.</strong> If an actual or threatened breach could cause irreparable harm, the Producer may seek injunctive relief, damages and other available remedies. To the extent permitted by law, the Purchaser is responsible for resulting losses and reasonable enforcement costs, including court costs and attorneys' fees.</p>
+        <h3>12. Warranties, Prior Licenses and Indemnification</h3>
+        <p><strong>a. Authority and prior licenses.</strong> The Producer warrants that they have the authority to transfer the rights described in this Agreement. Subject to the express warranties here and mandatory legal protections, the Beat is provided "as is" without any guarantee of fitness for a particular purpose.</p>
+        <p>The Purchaser acknowledges that the Producer may have previously licensed the Beat on a non-exclusive basis. The Purchaser waives claims against the Producer arising solely from those licenses and agrees not to bring claims against earlier licensees for uses permitted by their licenses.</p>
+        <p><strong>b. Samples.</strong> The Producer warrants that all samples, loops and third-party materials they included in the Beat are authorized for the uses granted here. The Producer must obtain and pay for those permissions and disclose relevant restrictions to the Purchaser.</p>
+        <p><strong>c. Other contributions.</strong> The Purchaser must obtain and pay for permissions required for anything they add. The Purchaser is responsible for payments due to performers, writers, producers, engineers and other contributors they engage, including applicable collective bargaining obligations. Each party warrants that their contributions and the authorized uses of those contributions do not infringe third-party rights or constitute defamation.</p>
+        <p><strong>d. Claims.</strong> If a third-party claim results in a final judgment, the party whose breach caused it must indemnify the other for resulting losses, liabilities and reasonable legal costs. This includes breaches by anyone acting on that party's behalf.</p>
+        <p>The party seeking indemnification must promptly notify the other in writing. The other party may participate in the defense at its own expense with counsel of its choice. To the extent permitted by law, the Purchaser may not seek injunctive or other equitable relief for breach of this Agreement.</p>
+        <h3>13. General Terms</h3>
+        <p><strong>Notices.</strong> Written notices may be emailed to <a href="mailto:os@oswldsound.com">os@oswldsound.com</a> for the Producer or the checkout email address for the Purchaser. Either party may update their address in writing. Notices take effect on delivery to the designated address.</p>
+        <p><strong>Breach by the Producer.</strong> The Producer has <strong>30 days</strong> after receiving written notice to remedy a breach. If more time is reasonably needed, the Producer must begin within 30 days and diligently complete the remedy. A breach becomes material only if the Producer fails to meet these requirements.</p>
+        <p><strong>Governing law.</strong> Spanish law governs this Agreement. Spanish courts have exclusive jurisdiction, subject to mandatory law and jurisdiction rules. All non-waivable rights remain protected.</p>
+        <p><strong>Entire agreement.</strong> This Agreement replaces prior oral and written agreements between the parties concerning this sale. Changes and waivers require both parties' written agreement, including by email. If a provision is unenforceable, the rest remains in effect.</p>
+        <p><strong>Acceptance.</strong> The parties may sign separate copies, including electronically, which together form one agreement. The Purchaser may also accept this Agreement by confirming at checkout that they have read and accepted the terms and by paying in full. The Purchaser may seek independent legal advice before accepting.</p>
+      </div>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
