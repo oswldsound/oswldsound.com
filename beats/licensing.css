@@ -58,15 +58,15 @@ a.read:focus-visible{text-decoration-style:double;text-decoration-color:currentC
 .faq-frame>*,.answer-size>*{grid-area:1/1;align-self:start}
 .faq-frame>.faq{align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr)}
 .faq details{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr)}
+.faq summary::after{transition:none}
 @media (prefers-reduced-motion:no-preference){
-  .faq summary::after{transition:transform 160ms ease-out}
   @supports selector(details::details-content) and (transition-behavior:allow-discrete){
     .faq details::details-content{
       display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,0fr);
       overflow:clip;opacity:0;
-      transition:grid-template-rows 160ms ease-out,opacity 160ms ease-out,content-visibility 160ms allow-discrete;
+      transition:grid-template-rows 220ms cubic-bezier(.25,.1,.25,1),opacity 220ms ease-out,content-visibility 220ms allow-discrete;
     }
-    .faq details[open]::details-content{grid-template-rows:minmax(0,1fr);opacity:1}
+    .faq details[open]::details-content{grid-template-rows:minmax(0,1fr);opacity:1;transition:grid-template-rows 160ms ease-out,opacity 160ms ease-out,content-visibility 160ms allow-discrete}
   }
 }
 .faq-size{visibility:hidden;pointer-events:none;user-select:none}
