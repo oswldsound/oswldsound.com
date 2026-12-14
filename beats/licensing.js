@@ -8,7 +8,6 @@
   }
   const page = document.documentElement;
   const strip = document.querySelector('.offers');
-  const rail = strip.parentElement;
   const choices = [...strip.children];
   const navigation = [...document.querySelectorAll('[data-slide]')];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,8 +16,6 @@
   function updateNavigation() {
     const end = strip.scrollWidth - strip.clientWidth;
     const pos = Math.max(0, Math.min(end, strip.scrollLeft));
-    rail.classList.toggle('at-end', pos >= end - 2);
-    rail.classList.toggle('moved', pos > 2);
     strip.tabIndex = end > 1 ? 0 : -1;
     const index = end > 0 ? Math.round((pos / end) * (choices.length - 1)) : 0;
     navigation.forEach((button, i) => button.setAttribute('aria-pressed',String(i===index)));

@@ -1,7 +1,7 @@
 /* Same wordmark, width, header and store as the live page. */
 :root{--secondary:#b8b8be;--muted:#98989f;--rule:#28282b}
 body{font-size:1rem}
-.beats-page main{padding-bottom:32px}
+.beats-page main{padding-bottom:56px}
 .beats-page iframe{display:block;width:100%;height:500px;border:0;background:#000}
 h1{font-size:1.875rem}
 h3,ul{margin:0;padding:0}
@@ -45,9 +45,9 @@ a.read:focus-visible{color:white;text-decoration-color:currentColor;text-decorat
 .beats-page #faq{margin-top:32px}
 .q-size{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .q-size::after{content:"";display:block;flex:0 0 6px;width:6px;height:6px}
-.faq summary,.q-size{font-size:1rem;padding:11px 0;line-height:1.5;font-weight:400;letter-spacing:-.012em}
+.faq summary,.q-size{font-size:1rem;padding:10px 0;line-height:1.5;font-weight:400;letter-spacing:-.012em}
 .faq details{border-color:var(--rule)}
-.answer{font-size:1rem;padding:0 12px 18px 0;color:var(--secondary);line-height:1.56;text-wrap:pretty}
+.answer{font-size:.9375rem;padding:0 6px 12px 0;color:var(--secondary);line-height:1.48;text-wrap:pretty}
 .faq summary:focus-visible{outline-offset:-2px}
 .faq summary::after,.q-size::after{border-color:var(--muted);margin-right:4px}
 /* Keep the footer in flow. Both layers share the same width and grow with text zoom. */
@@ -57,7 +57,7 @@ a.read:focus-visible{color:white;text-decoration-color:currentColor;text-decorat
 .q-size:not(:last-child){border-bottom:1px solid transparent}
 .email-size{white-space:nowrap}
 .faq details:last-child .answer,.answer-size .answer:last-child{padding-bottom:0}
-footer{display:flex;justify-content:center;margin-top:14px}
+footer{display:flex;justify-content:center;margin-top:0}
 .instagram{display:grid;place-items:center;width:44px;height:44px;color:var(--muted)}
 .instagram:focus-visible{color:var(--text)}
 .answer a{white-space:nowrap}
@@ -106,14 +106,11 @@ html:has(.agreement[open],.agreement:target){overflow:hidden;scroll-behavior:aut
   .beats-page #licensing{scroll-margin-top:14px}
   .rail{margin-right:-20px}
   .offers{padding-right:20px;scroll-padding-right:20px}
-  .rail:not(.at-end)::after,.rail.moved::before{content:"";position:absolute;inset:0 0 0 auto;width:clamp(40px,17vw,80px);background:linear-gradient(to right,transparent,rgba(0,0,0,.98));pointer-events:none;z-index:1}
-  .rail.moved::before{left:0;right:auto;transform:rotate(180deg);width:clamp(16px,7vw,34px)}
-  .js .pager{display:flex;align-items:center;gap:2px}
-  .pager button{width:29px;height:40px;display:grid;align-items:center}
-  .pager button::before{content:"";width:100%;height:2px;border-radius:1px;background:#414144}
-  .pager button[aria-pressed=true]::before{background:#dadade}
+  .js .pager{display:flex;align-items:center;gap:0}
+  .pager button{width:24px;height:40px;display:grid;place-items:center}
+  .pager button::before{content:"";width:5px;height:5px;border-radius:50%;background:#55555a}
+  .pager button[aria-pressed=true]::before{background:#c5c5ca}
   .heading{margin-bottom:8px;gap:clamp(5px,3vw,16px);flex-wrap:wrap}
-  .pager button{width:clamp(21px,7vw,29px)}
   .beats-page #licensing{margin-top:14px}
   .answer{overflow-wrap:anywhere}
 }
