@@ -6,6 +6,47 @@
       if (item.open) for (const other of items) if (other !== item) other.open = false;
     });
   }
+  // Preserve native disclosures if JavaScript doesn't load. Enhance only the
+  // visible FAQ so hidden native details can't interrupt the closing animation.
+  const faq = document.querySelector('.faq');
+  if (faq && items.length) {
+    const rows = items.map((item, index) => {
+      const row = document.createElement('div');
+      row.className = 'faq-item';
+      const question = document.createElement('button');
+      question.type = 'button';
+      question.className = 'faq-question';
+      question.textContent = item.querySelector('summary').textContent;
+      question.id = 'faq-question-' + (index + 1);
+      const panel = document.createElement('div');
+      panel.className = 'faq-panel';
+      panel.id = 'faq-answer-' + (index + 1);
+      question.setAttribute('aria-controls', panel.id);
+      panel.setAttribute('aria-labelledby', question.id);
+      const inner = document.createElement('div');
+      inner.className = 'faq-panel-inner';
+      inner.append(item.querySelector('.answer'));
+      panel.append(inner);
+      row.append(question, panel);
+      const setOpen = open => {
+        row.classList.toggle('is-open', open);
+        question.setAttribute('aria-expanded', String(open));
+        panel.inert = !open;
+        panel.setAttribute('aria-hidden', String(!open));
+      };
+      setOpen(item.open);
+      item.replaceWith(row);
+      return {row, question, setOpen};
+    });
+    for (const current of rows) {
+      current.question.addEventListener('click', () => {
+        const open = !current.row.classList.contains('is-open');
+        faq.classList.toggle('is-switching', open && rows.some(other =>
+          other !== current && other.row.classList.contains('is-open')));
+        for (const item of rows) item.setOpen(item === current && open);
+      });
+    }
+  }
   const strip = document.querySelector('.offers');
   const choices = [...strip.children];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
