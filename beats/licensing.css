@@ -59,7 +59,23 @@ a.read:focus-visible{text-decoration-style:double;text-decoration-color:currentC
 .faq-frame>.faq{align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr)}
 .faq details{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr)}
 .faq summary::after{transition:none}
+/* The enhanced accordion never removes an answer while it is collapsing. */
+.faq-item{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.faq-item:last-child{border-bottom:0}
+.faq-question{display:flex;align-items:center;justify-content:space-between;width:100%;gap:20px;text-align:left;color:var(--text);font-size:1rem;padding:8px 0;line-height:1.5;font-weight:400;letter-spacing:-.012em}
+.faq-question:focus-visible{outline-offset:-2px}
+.faq-question::after{content:"";display:block;flex:0 0 6px;width:6px;height:6px;margin:0 4px 0 0;border-right:1px solid var(--muted);border-bottom:1px solid var(--muted);transform:rotate(45deg);transform-origin:center;align-self:center}
+.faq-question[aria-expanded=true]::after{transform:rotate(225deg)}
+.faq-panel{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,0fr);visibility:hidden;opacity:0}
+.faq-panel-inner{min-height:0;min-width:0;overflow:hidden}
+.faq-item.is-open .faq-panel{grid-template-rows:minmax(0,1fr);visibility:visible;opacity:1}
+.faq-item:last-child .answer{padding-bottom:0}
 @media (prefers-reduced-motion:no-preference){
+  .faq-panel{transition:grid-template-rows 260ms cubic-bezier(.4,0,.2,1),visibility 0s 260ms,opacity 0s 260ms}
+  .faq-item.is-open .faq-panel{transition:grid-template-rows 160ms ease-out,visibility 0s,opacity 160ms ease-out}
+  .faq.is-switching .faq-panel{transition:grid-template-rows 200ms ease-in-out,visibility 0s 200ms,opacity 0s 200ms}
+  .faq.is-switching .faq-item.is-open .faq-panel{transition:grid-template-rows 200ms ease-in-out,visibility 0s,opacity 160ms ease-out}
+
   @supports selector(details::details-content) and (transition-behavior:allow-discrete){
     .faq details::details-content{
       display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,0fr);
