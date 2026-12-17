@@ -64,7 +64,7 @@ a.read:focus-visible{text-decoration-style:double;text-decoration-color:currentC
     .faq details::details-content{
       display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,0fr);
       overflow:clip;opacity:0;
-      transition:grid-template-rows 220ms cubic-bezier(.25,.1,.25,1),opacity 220ms ease-out,content-visibility 220ms allow-discrete;
+      transition:grid-template-rows 150ms ease-out,opacity 0ms 150ms,content-visibility 150ms allow-discrete;
     }
     .faq details[open]::details-content{grid-template-rows:minmax(0,1fr);opacity:1;transition:grid-template-rows 160ms ease-out,opacity 160ms ease-out,content-visibility 160ms allow-discrete}
   }
