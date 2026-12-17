@@ -12,11 +12,11 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 a.read,.answer a{font-size:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#818186;text-underline-offset:4px}
 .beats-page a:not(.read):hover{color:#D8D8DA}
 .answer a:hover{text-decoration-color:currentColor}
-.store-link{margin-top:0;text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-size:.875rem;color:var(--muted);height:40px;margin-left:auto}
+.player-actions{display:flex;justify-content:flex-end}
+.store-link{text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-size:.875rem;color:var(--muted);min-height:44px}
 .beats-page section{margin-top:36px}
 .beats-page h2{font-size:1rem}
-.beats-page #licensing{scroll-margin-top:16px;margin-top:17px}
-.heading{display:flex;margin-bottom:10px}
+.beats-page #licensing{scroll-margin-top:16px;margin-top:23px}
 .rail{position:relative}
 .offers{
   --gap:2.25rem;
@@ -139,11 +139,12 @@ html:has(.agreement[open],.agreement:target){overflow:hidden;scroll-behavior:aut
   .offers{--gap:2.75rem;grid-auto-columns:clamp(12.75rem,71%,15.5rem)}
   .option ul{font-size:1rem}
   .omitted{color:#89898e}
+  .excluded{display:flex;align-items:flex-start;gap:7px}
+  .excluded::before{content:"";flex:0 0 8px;height:1px;margin-top:.73em;background:currentColor}
   .beats-page #licensing{scroll-margin-top:14px}
   .rail{margin-right:-20px}
   .offers{padding-right:20px;scroll-padding-right:20px}
-  .heading{margin-bottom:8px}
-  .beats-page #licensing{margin-top:14px}
+  .beats-page #licensing{margin-top:18px}
   .answer{overflow-wrap:anywhere}
 }
 @media (min-width:28rem) and (max-width:40.99rem){
